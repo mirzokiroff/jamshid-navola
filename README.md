@@ -10,7 +10,7 @@ O'zbek tilidagi bir sahifali veb-taklifnoma.
 | `taklifnoma.tpl.html` | Asosiy manba (shablon). Matn yoki dizaynni shu yerda o'zgartiring. |
 | `build.py` | Shablondan ikkala variantni yig'adi. |
 | `taklifnoma.html` | Bitta fayl — surat va musiqa ichiga joylangan. Internetsiz ham ochiladi, Telegramga fayl sifatida yuborsa bo'ladi. |
-| `dist/` | Saytga joylash uchun: `index.html` + `assets/`. Tez ochiladi. |
+| `docs/` | Saytga joylash uchun: `index.html` + `assets/`. Tez ochiladi. |
 | `photo.jpg`, `music.mp3` | Manba fayllar. |
 
 ## Qayta yig'ish

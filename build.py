@@ -2,7 +2,7 @@
 """
 Taklifnomani ikki ko'rinishda yig'adi:
   1) taklifnoma.html  - bitta fayl, surat va musiqa ichiga joylangan (Artifact / offline uchun)
-  2) dist/            - saytga joylash uchun (index.html + assets/), tez ochiladi
+  2) docs/            - saytga joylash uchun (index.html + assets/), tez ochiladi
 Ishga tushirish:  python build.py
 """
 import base64
@@ -14,7 +14,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 TPL = os.path.join(HERE, "taklifnoma.tpl.html")
 PHOTO = os.path.join(HERE, "photo.jpg")
 MUSIC = os.path.join(HERE, "music.mp3")
-DIST = os.path.join(HERE, "dist")
+DIST = os.path.join(HERE, "docs")   # GitHub Pages faqat "/" yoki "/docs" ni qabul qiladi
 
 TITLE = "Jamshid va Navola To'yi"
 DESC = ("Jamshid Jo'raev va Sodiqova Navolaning to'y marosimiga taklifnoma. "
@@ -85,7 +85,7 @@ def build():
     mb = len(single.encode("utf-8")) / 1048576.0
     kb = len(page.encode("utf-8")) / 1024.0
     print("taklifnoma.html  %.2f MB (bitta fayl)" % mb)
-    print("dist/index.html  %.0f KB + assets/" % kb)
+    print("docs/index.html  %.0f KB + assets/" % kb)
 
 
 if __name__ == "__main__":
