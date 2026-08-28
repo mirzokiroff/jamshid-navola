@@ -1,0 +1,18 @@
+# Netlify sozlamalari — sayt shu faylni o'zi o'qiydi, qo'lda sozlash shart emas.
+# Yig'ish kerak emas: docs/ papkasi tayyor holda joylanadi.
+
+[build]
+  publish = "docs"
+  command = ""
+
+# Surat va musiqa o'zgarmaydi — brauzerda uzoq saqlansin (qayta ochilganda tez chiqadi)
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# HTML har safar yangilanib turishi kerak
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -19,6 +19,13 @@ O'zbek tilidagi bir sahifali veb-taklifnoma.
 python build.py
 ```
 
+## Joylashtirish
+
+- **GitHub Pages:** https://mirzokiroff.github.io/jamshid-navola/ (`main` shoxi, `/docs`)
+- **Netlify:** `netlify.toml` tayyor — reponi ulash kifoya, sozlash talab qilinmaydi.
+
+Har ikkalasi ham `git push` dan keyin o'zi yangilanadi.
+
 ## Foydali
 
 - Mehmon ismini muqovada ko'rsatish: havola oxiriga `?mehmon=Javohir%20aka` qo'shing.
