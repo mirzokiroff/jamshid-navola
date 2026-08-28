@@ -1,0 +1,864 @@
+<title>Jamshid va Navola To'yi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Jost:wght@300;400;500&family=The+Nautigal:wght@400;700&display=swap">
+
+<style>
+:root{
+  --ink:#232A0E;
+  --olive:#404A1D;
+  --olive-deep:#28300E;
+  --sage:#8A9663;
+  --paper:#EFF0E4;
+  --paper-2:#F7F8EE;
+  --gold:#B8975A;
+  --muted:#6E7358;
+  --on-dark:#E7EAD3;
+  --on-dark-dim:#B9C09A;
+  --line:rgba(64,74,29,.22);
+  --line-dark:rgba(231,234,211,.24);
+
+  --f-script:"The Nautigal", "Snell Roundhand", cursive;
+  --f-serif:"Cormorant Garamond", Baskerville, "Times New Roman", serif;
+  --f-label:"Jost", "Futura", "Trebuchet MS", sans-serif;
+
+  --wrap:640px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--paper);
+  color:var(--ink);
+  font-family:var(--f-serif);
+  font-size:18px;
+  line-height:1.7;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+body.locked{overflow:hidden;height:100vh}
+img{max-width:100%;display:block}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:2px}
+
+/* ---------- layout ---------- */
+.wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:26px}
+section{padding-block:74px;position:relative}
+.band{background:var(--paper)}
+.band--dark{
+  background:radial-gradient(120% 90% at 50% 0%, #4B5622 0%, #404A1D 42%, #28300E 100%);
+  color:var(--on-dark);
+}
+.stack{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
+
+/* ---------- type ---------- */
+.label{
+  font-family:var(--f-label);
+  font-weight:400;
+  font-size:.68rem;
+  letter-spacing:.3em;
+  text-transform:uppercase;
+  color:var(--muted);
+}
+.band--dark .label{color:var(--on-dark-dim)}
+h2{
+  font-family:var(--f-serif);
+  font-weight:300;
+  font-size:clamp(1.7rem,6.5vw,2.3rem);
+  letter-spacing:.02em;
+  margin:0;
+  text-wrap:balance;
+}
+p{margin:0;max-width:34em}
+.lede{font-size:1.06rem;color:var(--muted);font-style:italic;font-weight:300}
+.band--dark .lede{color:var(--on-dark-dim)}
+
+/* ---------- ornament ---------- */
+.sprig{width:120px;height:26px;opacity:.75}
+.sprig line{stroke:var(--sage);stroke-width:1;fill:none}
+.sprig .leaf{fill:var(--sage);stroke:none;opacity:.85}
+.band--dark .sprig line{stroke:var(--on-dark-dim)}
+.band--dark .sprig .leaf{fill:var(--on-dark-dim)}
+
+/* ---------- cover ---------- */
+#cover{
+  position:fixed;inset:0;z-index:60;
+  display:grid;place-items:center;text-align:center;
+  background:radial-gradient(110% 80% at 50% 15%, #4B5622 0%, #404A1D 45%, #1D2409 100%);
+  color:var(--on-dark);
+  padding:32px;
+  transition:opacity .9s ease, visibility .9s;
+}
+#cover.gone{opacity:0;visibility:hidden;pointer-events:none}
+#cover .seal{
+  width:78px;height:78px;border-radius:50%;
+  border:1px solid var(--on-dark-dim);
+  display:grid;place-items:center;margin-inline:auto;
+  font-family:var(--f-script);font-size:2.6rem;line-height:1;color:var(--on-dark);
+  padding-bottom:.15em;
+}
+#cover .names{font-family:var(--f-script);font-size:clamp(3.6rem,18vw,6.4rem);line-height:.82;margin:22px 0 12px}
+#cover .cdate{font-family:var(--f-label);font-size:.72rem;letter-spacing:.42em;color:var(--on-dark-dim);text-transform:uppercase}
+#cover .to{font-family:var(--f-label);font-size:.64rem;letter-spacing:.28em;text-transform:uppercase;color:var(--on-dark-dim);margin-top:22px;min-height:1.1em}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.7em;
+  font-family:var(--f-label);font-size:.72rem;font-weight:400;
+  letter-spacing:.26em;text-transform:uppercase;
+  padding:15px 30px;border-radius:999px;
+  border:1px solid var(--on-dark-dim);
+  background:transparent;color:var(--on-dark);
+  text-decoration:none;
+  transition:background .35s,color .35s,border-color .35s;
+}
+.btn:hover{background:var(--on-dark);color:var(--olive-deep);border-color:var(--on-dark)}
+.btn--ink{border-color:var(--line);color:var(--olive);background:transparent}
+.btn--ink:hover{background:var(--olive);color:var(--paper-2);border-color:var(--olive)}
+#cover .btn{margin-top:40px}
+
+/* ---------- hero ---------- */
+#hero{padding-block:96px 78px;overflow:hidden}
+.arch{position:relative;display:grid;place-items:center;width:100%}
+.arch svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.arch .stem{stroke:var(--on-dark-dim);stroke-width:.9;fill:none;opacity:.55}
+.arch .lf{fill:var(--on-dark-dim);opacity:0}
+.hero-inner{position:relative;z-index:2;padding:52px 10px}
+.hero-names{font-family:var(--f-script);font-size:clamp(3.8rem,19vw,6.8rem);line-height:.8}
+.hero-amp{font-family:var(--f-script);font-size:clamp(2.4rem,10vw,3.4rem);color:var(--on-dark-dim);line-height:1;margin:.08em 0}
+.hero-meta{
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  font-family:var(--f-label);font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;
+  color:var(--on-dark-dim);margin-top:30px;flex-wrap:wrap;
+}
+.hero-meta i{display:block;width:4px;height:4px;border-radius:50%;background:var(--on-dark-dim);opacity:.7}
+
+/* ---------- parents ---------- */
+.parents{display:grid;grid-template-columns:1fr auto 1fr;gap:22px;align-items:center;margin-top:30px;width:100%}
+.parents .col{display:flex;flex-direction:column;gap:6px;text-align:center}
+.parents .who{font-size:1.18rem;font-weight:400;letter-spacing:.01em}
+.vline{width:1px;height:86px;background:var(--line);justify-self:center}
+@media(max-width:520px){
+  .parents{grid-template-columns:1fr;gap:26px}
+  .vline{width:64px;height:1px}
+}
+
+/* ---------- couple ---------- */
+.couple{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;width:100%;margin-top:10px}
+.couple .name{font-size:1.34rem;font-weight:400;line-height:1.3}
+.couple .born{font-family:var(--f-label);font-size:.68rem;letter-spacing:.22em;color:var(--muted);margin-top:8px;font-variant-numeric:tabular-nums}
+.couple .amp{font-family:var(--f-script);font-size:3.4rem;color:var(--sage);line-height:.7}
+@media(max-width:520px){.couple{grid-template-columns:1fr;gap:14px}}
+
+/* ---------- gallery ---------- */
+.frame{
+  position:relative;margin-top:30px;width:min(340px,84vw);
+  padding:12px;background:var(--paper-2);
+  border:1px solid var(--line);
+  box-shadow:0 22px 50px -34px rgba(35,42,14,.55);
+}
+.frame::after{content:"";position:absolute;inset:5px;border:1px solid var(--line);pointer-events:none}
+.frame img{aspect-ratio:854/1280;object-fit:cover;width:100%}
+.frame button{all:unset;display:block;cursor:zoom-in;width:100%}
+
+#lightbox{
+  position:fixed;inset:0;z-index:70;display:none;place-items:center;
+  background:rgba(29,36,9,.94);padding:24px;
+}
+#lightbox.on{display:grid}
+#lightbox img{max-height:86vh;width:auto;margin-inline:auto}
+#lightbox .close{
+  position:absolute;top:18px;right:20px;background:none;border:1px solid var(--line-dark);
+  color:var(--on-dark);width:42px;height:42px;border-radius:50%;line-height:1;font-size:1.1rem;
+}
+
+/* ---------- banquet ---------- */
+.bigtime{font-weight:300;font-size:clamp(3.4rem,17vw,5rem);line-height:1;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--on-dark)}
+.datebar{
+  display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;
+  width:100%;max-width:400px;margin-top:22px;
+  border-top:1px solid var(--line-dark);border-bottom:1px solid var(--line-dark);
+  padding-block:16px;
+}
+.datebar .cell{font-family:var(--f-label);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-dim)}
+.datebar .day{font-size:2.7rem;line-height:1;font-weight:300;color:var(--on-dark);font-variant-numeric:tabular-nums}
+
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;width:100%;max-width:400px}
+.count.done{display:none}
+.count .u{display:flex;flex-direction:column;gap:6px;align-items:center}
+.count .n{font-size:2.1rem;font-weight:300;line-height:1;font-variant-numeric:tabular-nums;color:var(--on-dark)}
+.count .t{font-family:var(--f-label);font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--on-dark-dim)}
+.today{font-family:var(--f-script);font-size:3.2rem;line-height:1;color:var(--gold);display:none}
+.today.on{display:block}
+
+.cal{width:100%;max-width:400px;margin-top:34px;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.cal caption{font-family:var(--f-label);font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--on-dark-dim);padding-bottom:14px}
+.cal th{font-family:var(--f-label);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--on-dark-dim);font-weight:400;padding-bottom:10px}
+.cal td{text-align:center;padding:7px 0;font-size:1rem;font-weight:300;color:var(--on-dark)}
+.cal td.off{opacity:.28}
+.cal td .mark{
+  display:grid;place-items:center;width:36px;height:36px;margin-inline:auto;border-radius:50%;
+  background:var(--gold);color:#1D2409;font-weight:500;
+}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:36px}
+
+/* ---------- venue / dress / timeline ---------- */
+.venue-name{font-size:1.5rem;font-weight:400;line-height:1.35}
+.dress{display:flex;gap:44px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.dress .item{display:flex;flex-direction:column;align-items:center;gap:12px}
+.swatches{display:flex}
+.swatches span{width:34px;height:34px;border-radius:50%;border:1px solid var(--line)}
+.swatches span+span{margin-left:-11px}
+.dress .who2{font-family:var(--f-label);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.dress .val{font-size:1.02rem;color:var(--ink)}
+
+.tl{width:100%;max-width:400px;margin-top:30px;display:grid;gap:0}
+.tl .row{display:grid;grid-template-columns:78px 1fr;align-items:baseline;gap:18px;padding:18px 0;border-bottom:1px solid var(--line);text-align:left}
+.tl .row:first-child{border-top:1px solid var(--line)}
+.tl .hh{font-size:1.22rem;font-weight:400;font-variant-numeric:tabular-nums;color:var(--olive)}
+.tl .ev{font-size:1.02rem;color:var(--muted)}
+
+/* ---------- wishes / forms ---------- */
+.wishes{width:100%;display:grid;gap:14px;margin-top:30px;text-align:left}
+.wish{background:var(--paper-2);border:1px solid var(--line);padding:18px 20px;display:grid;gap:6px}
+.wish .top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.wish .from{font-size:1.06rem;font-weight:500}
+.wish .when{font-family:var(--f-label);font-size:.6rem;letter-spacing:.14em;color:var(--muted);font-variant-numeric:tabular-nums}
+.wish .msg{font-size:1rem;color:var(--muted);line-height:1.6;max-width:none}
+.wish.mine{border-color:var(--gold);background:#F6F2E4}
+
+form.card{width:100%;display:grid;gap:14px;margin-top:22px;text-align:left}
+label{display:grid;gap:7px}
+.flabel{font-family:var(--f-label);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+input,textarea,select{
+  font-family:var(--f-serif);font-size:1rem;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:0;
+  padding:12px 14px;width:100%;
+}
+textarea{resize:vertical;min-height:96px}
+.note{font-family:var(--f-label);font-size:.68rem;letter-spacing:.04em;color:var(--muted);line-height:1.7;max-width:none}
+.note.ok{color:var(--olive)}
+
+/* ---------- chips ---------- */
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:9px}
+.share[hidden]{display:none}
+.share .cap{font-family:var(--f-label);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-right:2px}
+.chip{
+  display:inline-flex;align-items:center;gap:.5em;
+  font-family:var(--f-label);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;
+  padding:9px 16px;border-radius:999px;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--olive);
+  text-decoration:none;transition:background .3s,color .3s,border-color .3s;
+}
+.chip:hover{background:var(--olive);color:var(--paper-2);border-color:var(--olive)}
+.band--dark .chip{border-color:var(--line-dark);background:transparent;color:var(--on-dark)}
+.band--dark .chip:hover{background:var(--on-dark);color:var(--olive-deep)}
+.band--dark .share .cap{color:var(--on-dark-dim)}
+
+/* ---------- footer ---------- */
+footer{padding-block:78px 56px}
+.foot-msg{font-size:1.12rem;line-height:1.75;font-style:italic;font-weight:300;color:var(--on-dark)}
+.foot-sign{font-family:var(--f-script);font-size:3.4rem;line-height:.85;margin-top:22px;color:var(--on-dark)}
+.foot-small{font-family:var(--f-label);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--on-dark-dim);margin-top:30px}
+
+/* ---------- music toggle ---------- */
+#music{
+  position:fixed;right:16px;bottom:16px;z-index:50;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:var(--paper-2);color:var(--olive);
+  display:none;place-items:center;
+  box-shadow:0 10px 24px -14px rgba(35,42,14,.7);
+}
+#music.shown{display:grid}
+#music svg{width:19px;height:19px;fill:currentColor}
+#music.muted{opacity:.5}
+
+/* ---------- reveal ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.3,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  #cover{transition:none}
+  .arch .lf{opacity:.85 !important}
+}
+
+/* ---------- chop etish ---------- */
+@media print{
+  #cover,#music,#lightbox,.share,form.card,.actions{display:none !important}
+  .rv{opacity:1 !important;transform:none !important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .band--dark{background:#fff !important;color:#000 !important}
+  .band--dark .label,.band--dark .lede,.datebar .cell,.count .t,.cal th,.cal caption,.foot-small{color:#444 !important}
+  .bigtime,.datebar .day,.cal td,.foot-msg,.foot-sign,.hero-names,.hero-amp{color:#000 !important}
+  section{padding-block:26px;break-inside:avoid}
+}
+</style>
+
+<div id="cover">
+  <div>
+    <div class="seal">JN</div>
+    <div class="names">Jamshid<br>&amp; Navola</div>
+    <div class="cdate">07 &middot; 09 &middot; 2026</div>
+    <div class="to" id="coverTo"></div>
+    <button class="btn" id="openBtn" type="button">Taklifnomani ochish</button>
+  </div>
+</div>
+
+<main id="doc">
+
+  <section id="hero" class="band--dark">
+    <div class="wrap stack">
+      <span class="label rv">To'y marosimi</span>
+      <div class="arch rv" id="arch">
+        <svg id="archSvg" viewBox="0 0 400 320" aria-hidden="true" preserveAspectRatio="xMidYMid meet"></svg>
+        <div class="hero-inner">
+          <div class="hero-names">Jamshid</div>
+          <div class="hero-amp">&amp;</div>
+          <div class="hero-names">Navola</div>
+        </div>
+      </div>
+      <div class="hero-meta rv">
+        <span>07 Sentabr 2026</span><i></i><span>Dushanba</span><i></i><span>17:00</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack">
+      <span class="label rv">Ota-onalar duosi bilan</span>
+      <svg class="sprig rv" viewBox="0 0 120 26" aria-hidden="true"><line x1="10" y1="13" x2="110" y2="13"></line><ellipse class="leaf" cx="60" cy="13" rx="7" ry="3.4"></ellipse><ellipse class="leaf" cx="47" cy="13" rx="4" ry="2"></ellipse><ellipse class="leaf" cx="73" cy="13" rx="4" ry="2"></ellipse></svg>
+      <div class="parents rv">
+        <div class="col">
+          <span class="label">Kuyovning ota-onasi</span>
+          <span class="who">Nazarov Shuxrat</span>
+          <span class="who">Nazarova Shoira</span>
+        </div>
+        <div class="vline"></div>
+        <div class="col">
+          <span class="label">Kelinning ota-onasi</span>
+          <span class="who">Shermatov Shuxrat</span>
+          <span class="who">Shermatova Latofat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack">
+      <p class="lede rv">Yangi hayotimizning ilk qadamlarini sizning duolaringiz va ezgu tilaklaringiz bilan boshlashni istaymiz.</p>
+      <svg class="sprig rv" viewBox="0 0 120 26" aria-hidden="true"><line x1="10" y1="13" x2="110" y2="13"></line><ellipse class="leaf" cx="60" cy="13" rx="7" ry="3.4"></ellipse><ellipse class="leaf" cx="47" cy="13" rx="4" ry="2"></ellipse><ellipse class="leaf" cx="73" cy="13" rx="4" ry="2"></ellipse></svg>
+      <div class="couple rv">
+        <div>
+          <div class="name">Jamshid Jo'raev</div>
+          <div class="born">22.12.2000</div>
+        </div>
+        <div class="amp">&amp;</div>
+        <div>
+          <div class="name">Sodiqova Navola</div>
+          <div class="born">07.10.2005</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:24px">
+    <div class="wrap stack">
+      <span class="label rv">Fotogalereya</span>
+      <div class="frame rv">
+        <button type="button" id="photoBtn" aria-label="Suratni kattalashtirish">
+          <img src="__PHOTO__" alt="Jamshid va Navola">
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band--dark">
+    <div class="wrap stack">
+      <span class="label rv">Bazm haqida</span>
+      <h2 class="rv" style="font-size:1.1rem;letter-spacing:.04em;font-weight:400">Bazm boshlanishi</h2>
+      <div class="bigtime rv">17:00</div>
+
+      <div class="datebar rv">
+        <span class="cell">Dushanba</span>
+        <span class="day">07</span>
+        <span class="cell">Sentabr 2026</span>
+      </div>
+
+      <span class="label rv" id="cdLabel" style="margin-top:30px">To'yga qoldi</span>
+      <div class="count rv" id="count">
+        <div class="u"><span class="n" id="cd">&mdash;</span><span class="t">kun</span></div>
+        <div class="u"><span class="n" id="ch">&mdash;</span><span class="t">soat</span></div>
+        <div class="u"><span class="n" id="cm">&mdash;</span><span class="t">daqiqa</span></div>
+        <div class="u"><span class="n" id="cs">&mdash;</span><span class="t">soniya</span></div>
+      </div>
+      <div class="today" id="today">Bugun to'y kuni!</div>
+
+      <table class="cal rv">
+        <caption>Sentabr 2026</caption>
+        <thead><tr><th>Du</th><th>Se</th><th>Ch</th><th>Pa</th><th>Ju</th><th>Sh</th><th>Ya</th></tr></thead>
+        <tbody>
+          <tr><td class="off"></td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td></tr>
+          <tr><td><span class="mark">7</span></td><td>8</td><td>9</td><td>10</td><td>11</td><td>12</td><td>13</td></tr>
+          <tr><td>14</td><td>15</td><td>16</td><td>17</td><td>18</td><td>19</td><td>20</td></tr>
+          <tr><td>21</td><td>22</td><td>23</td><td>24</td><td>25</td><td>26</td><td>27</td></tr>
+          <tr><td>28</td><td>29</td><td>30</td><td class="off"></td><td class="off"></td><td class="off"></td><td class="off"></td></tr>
+        </tbody>
+      </table>
+
+      <div class="actions rv">
+        <a class="btn" target="_blank" rel="noopener" href="https://www.google.com/calendar/render?action=TEMPLATE&amp;text=Jamshid%20Jo%27raev%20va%20Sodiqova%20Navola%20to%27yi&amp;dates=20260907T120000Z/20260907T140000Z&amp;ctz=Asia/Tashkent&amp;details=Sizni%20Jamshid%20Jo%27raev%20va%20Sodiqova%20Navola%20to%27y%20marosimiga%20taklif%20qilamiz.%20Manzil%3A%20Chinoz%20shahri%2C%20Sher%20to%27yxonasi&amp;location=Chinoz%20shahri%2C%20Sher%20to%27yxonasi">Kalendarga qo'shish</a>
+        <a class="btn" href="#tasdiq">Ishtirokni tasdiqlash</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap stack">
+      <span class="label rv">Bazm o'tkaziladigan joy</span>
+      <div class="venue-name rv">Chinoz shahri<br>Sher to'yxonasi</div>
+      <svg class="sprig rv" viewBox="0 0 120 26" aria-hidden="true"><line x1="10" y1="13" x2="110" y2="13"></line><ellipse class="leaf" cx="60" cy="13" rx="7" ry="3.4"></ellipse><ellipse class="leaf" cx="47" cy="13" rx="4" ry="2"></ellipse><ellipse class="leaf" cx="73" cy="13" rx="4" ry="2"></ellipse></svg>
+      <div class="share rv" style="justify-content:center">
+        <a class="chip" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=Sher%20to%27yxonasi%2C%20Chinoz">Google Xarita</a>
+        <a class="chip" target="_blank" rel="noopener" href="https://yandex.uz/maps/?text=Chinoz%20Sher%20to%27yxonasi">Yandex Xarita</a>
+        <button class="chip" type="button" id="addrCopy">Manzilni nusxalash</button>
+      </div>
+      <p class="note" id="addrNote" aria-live="polite" style="text-align:center"></p>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack">
+      <span class="label rv">Kiyim uslubi</span>
+      <p class="lede rv" style="font-size:.98rem">Bayram kayfiyatini biz bilan birga ushbu ranglarda bo'lishishingizni so'raymiz.</p>
+      <div class="dress rv">
+        <div class="item">
+          <div class="swatches"><span style="background:#FFFFFF"></span><span style="background:#1B1B1B"></span></div>
+          <span class="who2">Erkaklar</span>
+          <span class="val">Oq &middot; Qora</span>
+        </div>
+        <div class="item">
+          <div class="swatches"><span style="background:#AEDCE8"></span><span style="background:#7FC4D8"></span></div>
+          <span class="who2">Ayollar</span>
+          <span class="val">Moviy &middot; Och ko'k</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack">
+      <span class="label rv">To'y kundaligi</span>
+      <div class="tl rv">
+        <div class="row"><span class="hh">17:00</span><span class="ev">Mehmonlarni kutib olish</span></div>
+        <div class="row"><span class="hh">18:30</span><span class="ev">Bazm</span></div>
+        <div class="row"><span class="hh">21:00</span><span class="ev">Yakun</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="tasdiq" style="padding-top:0">
+    <div class="wrap stack">
+      <span class="label rv">Ishtirokni tasdiqlash</span>
+      <p class="lede rv" style="font-size:.98rem">Javobingizni oldindan bildirsangiz, mehmonlarni joylashtirishda katta yordam bo'ladi.</p>
+      <form class="card rv" id="rsvpForm">
+        <label><span class="flabel">Ism familiyangiz</span><input name="ism" required autocomplete="name" placeholder="Masalan: Javohir Jo'raev"></label>
+        <label><span class="flabel">Javobingiz</span>
+          <select name="javob">
+            <option>Albatta boraman</option>
+            <option>Juftim bilan boraman</option>
+            <option>Afsuski, bora olmayman</option>
+          </select>
+        </label>
+        <label><span class="flabel">Mehmonlar soni</span><input name="soni" type="number" min="1" max="10" value="1" inputmode="numeric"></label>
+        <button class="btn btn--ink" type="submit" style="justify-self:start">Javobni tayyorlash</button>
+        <div class="share" id="rsvpShare" hidden>
+          <span class="cap">Yuborish</span>
+          <a class="chip" id="rsvpTg" target="_blank" rel="noopener">Telegram</a>
+          <a class="chip" id="rsvpWa" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="chip" type="button" id="rsvpCopy">Nusxalash</button>
+        </div>
+        <p class="note" id="rsvpNote" aria-live="polite">Javobingizni tayyorlab, Telegram yoki WhatsApp orqali to'y egalariga yuborasiz.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="band" style="padding-top:0">
+    <div class="wrap stack">
+      <span class="label rv">Tilaklar kitobi</span>
+      <div class="wishes rv" id="wishList">
+        <div class="wish">
+          <div class="top"><span class="from">Ma'suma</span><span class="when">28.08.2026, 20:44</span></div>
+          <p class="msg">Aziz kelinim, oilamizga xush kelibsiz! Sizlarga mehr-muhabbat, baxt, o'zaro hurmat va uzoq yillik baxtli hayot tilaymiz! &#10084;&#65039;</p>
+        </div>
+        <div class="wish">
+          <div class="top"><span class="from">Shoira</span><span class="when">28.08.2026, 20:36</span></div>
+          <p class="msg">Sizlarni juda yaxshi ko'raman</p>
+        </div>
+        <div class="wish">
+          <div class="top"><span class="from">Shoira</span><span class="when">28.08.2026, 20:35</span></div>
+          <p class="msg">Jonlarim</p>
+        </div>
+        <div class="wish">
+          <div class="top"><span class="from">Javohir Jo'raev</span><span class="when">28.08.2026, 20:32</span></div>
+          <p class="msg">&#129395;</p>
+        </div>
+      </div>
+
+      <form class="card" id="wishForm">
+        <label><span class="flabel">Ismingiz</span><input name="ism" required autocomplete="name" placeholder="Ismingizni yozing"></label>
+        <label><span class="flabel">Tilagingiz</span><textarea name="matn" required placeholder="Yosh oilaga ezgu tilaklaringizni yozing..."></textarea></label>
+        <button class="btn btn--ink" type="submit" style="justify-self:start">Tilak yozish</button>
+        <div class="share" id="wishShare" hidden>
+          <span class="cap">Yuborish</span>
+          <a class="chip" id="wishTg" target="_blank" rel="noopener">Telegram</a>
+          <a class="chip" id="wishWa" target="_blank" rel="noopener">WhatsApp</a>
+          <button class="chip" type="button" id="wishCopy">Nusxalash</button>
+        </div>
+        <p class="note" id="wishNote" aria-live="polite">Tilagingiz ro'yxatga qo'shiladi, so'ng uni to'y egalariga yuborishingiz mumkin.</p>
+      </form>
+    </div>
+  </section>
+
+  <footer class="band--dark">
+    <div class="wrap stack">
+      <svg class="sprig" viewBox="0 0 120 26" aria-hidden="true"><line x1="10" y1="13" x2="110" y2="13"></line><ellipse class="leaf" cx="60" cy="13" rx="7" ry="3.4"></ellipse><ellipse class="leaf" cx="47" cy="13" rx="4" ry="2"></ellipse><ellipse class="leaf" cx="73" cy="13" rx="4" ry="2"></ellipse></svg>
+      <p class="foot-msg">To'yimiz kunida sizning biz bilan birga bo'lishingiz &mdash; biz uchun eng qadrli sovg'adir!</p>
+      <div class="foot-sign">Jamshid &amp; Navola</div>
+      <div class="share" style="justify-content:center;margin-top:26px">
+        <span class="cap">Taklifnomani ulashish</span>
+        <a class="chip" id="pageTg" target="_blank" rel="noopener">Telegram</a>
+        <a class="chip" id="pageWa" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="chip" type="button" id="pageCopy">Havolani nusxalash</button>
+      </div>
+      <div class="foot-small">07 Sentabr 2026 &middot; Chinoz</div>
+    </div>
+  </footer>
+</main>
+
+<div id="lightbox">
+  <button class="close" type="button" id="lbClose" aria-label="Yopish">&#10005;</button>
+  <img src="__PHOTO__" alt="Jamshid va Navola">
+</div>
+
+<button id="music" type="button" aria-label="Musiqa" aria-pressed="true">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v10.6A4 4 0 1 0 14 17V7h5V3z"></path></svg>
+</button>
+
+<audio id="audio" loop preload="none" src="__MUSIC__"></audio>
+
+<script>
+(function(){
+  "use strict";
+  document.documentElement.lang = "uz";
+
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var SVGNS = "http://www.w3.org/2000/svg";
+  var VENUE = "Chinoz shahri, Sher to'yxonasi";
+  var DASH = String.fromCharCode(8212);
+
+  function store(key, val){
+    try{
+      if(val === undefined) return window.localStorage.getItem(key);
+      window.localStorage.setItem(key, val);
+      return val;
+    }catch(e){ return null; }
+  }
+
+  /* ---- botanik arka: barglar ikki yoy bo'ylab dasturiy chiziladi ---- */
+  function buildArch(){
+    var svg = document.getElementById("archSvg");
+    if(!svg || svg.childNodes.length) return;
+    var H = 320;
+    function arc(dir){
+      return "M" + (200 + dir * 26) + " " + (H - 6) +
+             " C" + (200 + dir * 186) + " " + (H * 0.52) + "," +
+                    (200 + dir * 150) + " 26," +
+                    (200 + dir * 34) + " 2";
+    }
+    var leaves = [];
+    [-1, 1].forEach(function(dir){
+      var p = document.createElementNS(SVGNS, "path");
+      p.setAttribute("d", arc(dir));
+      p.setAttribute("class", "stem");
+      svg.appendChild(p);
+      var len = p.getTotalLength();
+      var n = 22;
+      for(var i = 1; i <= n; i++){
+        var t = i / (n + 1);
+        var pt = p.getPointAtLength(len * t);
+        var pt2 = p.getPointAtLength(Math.min(len, len * t + 6));
+        var ang = Math.atan2(pt2.y - pt.y, pt2.x - pt.x) * 180 / Math.PI;
+        [-1, 1].forEach(function(side, k){
+          var e = document.createElementNS(SVGNS, "ellipse");
+          var scale = 0.55 + 0.45 * Math.sin(Math.PI * t);
+          e.setAttribute("cx", 0); e.setAttribute("cy", 0);
+          e.setAttribute("rx", (8.5 * scale).toFixed(2));
+          e.setAttribute("ry", (3 * scale).toFixed(2));
+          e.setAttribute("class", "lf");
+          e.setAttribute("transform",
+            "translate(" + pt.x.toFixed(1) + "," + pt.y.toFixed(1) + ") " +
+            "rotate(" + (ang + side * 34).toFixed(1) + ") translate(" + (8 * scale).toFixed(1) + ",0)");
+          e.style.transitionDelay = (0.35 + t * 1.5 + k * 0.08) + "s";
+          leaves.push(e);
+          svg.appendChild(e);
+        });
+      }
+    });
+    if(reduce) return;
+    leaves.forEach(function(e){ e.style.transition = "opacity 1.1s ease"; });
+    setTimeout(function(){ leaves.forEach(function(e){ e.style.opacity = ".85"; }); }, 120);
+  }
+
+  /* ---- ochilish animatsiyasi ---- */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){ en.target.classList.add("in"); io.unobserve(en.target); }
+    });
+  }, {threshold: 0.12, rootMargin: "0px 0px -8% 0px"});
+
+  var watched = [];
+  function revealAll(root){
+    Array.prototype.forEach.call(root.querySelectorAll(".rv"), function(el, i){
+      if(root.id === "hero"){ el.style.transitionDelay = (i * 0.18) + "s"; el.classList.add("in"); }
+      else { io.observe(el); watched.push(el); }
+    });
+  }
+
+  /* IntersectionObserver ishlamagan holat uchun zaxira */
+  var pending = false;
+  function sweep(){
+    pending = false;
+    var h = window.innerHeight || 800;
+    watched = watched.filter(function(el){
+      if(el.classList.contains("in")) return false;
+      if(el.getBoundingClientRect().top < h * 0.92){ el.classList.add("in"); io.unobserve(el); return false; }
+      return true;
+    });
+  }
+  function onScroll(){
+    if(pending) return;
+    pending = true;
+    window.requestAnimationFrame(sweep);
+  }
+  window.addEventListener("scroll", onScroll, {passive: true});
+  window.addEventListener("resize", onScroll, {passive: true});
+
+  /* ---- teskari hisob: 07.09.2026, 17:00 (Toshkent, UTC+5) ---- */
+  var TARGET = Date.UTC(2026, 8, 7, 12, 0, 0);
+  var END = TARGET + 5 * 3600 * 1000;
+  var els = {d: document.getElementById("cd"), h: document.getElementById("ch"),
+             m: document.getElementById("cm"), s: document.getElementById("cs")};
+  function pad(n){ return n < 10 ? "0" + n : "" + n; }
+  function tick(){
+    var now = Date.now(), left = TARGET - now;
+    if(left <= 0){
+      document.getElementById("count").classList.add("done");
+      document.getElementById("cdLabel").style.display = "none";
+      var t = document.getElementById("today");
+      t.classList.add("on");
+      t.textContent = now < END ? "Bugun to'y kuni!" : "Baxtli bo'linglar!";
+      return;
+    }
+    var sec = Math.floor(left / 1000);
+    els.d.textContent = Math.floor(sec / 86400);
+    els.h.textContent = pad(Math.floor(sec / 3600) % 24);
+    els.m.textContent = pad(Math.floor(sec / 60) % 60);
+    els.s.textContent = pad(sec % 60);
+  }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- muqovada mehmon ismi: ...?mehmon=Javohir%20aka ---- */
+  try{
+    var guest = new URLSearchParams(location.search).get("mehmon");
+    if(guest) document.getElementById("coverTo").textContent = "Hurmatli " + guest.slice(0, 60);
+  }catch(e){}
+
+  /* ---- muqova va musiqa ---- */
+  var cover = document.getElementById("cover");
+  var audio = document.getElementById("audio");
+  var mBtn = document.getElementById("music");
+  document.body.classList.add("locked");
+
+  document.getElementById("openBtn").addEventListener("click", function(){
+    cover.classList.add("gone");
+    document.body.classList.remove("locked");
+    window.scrollTo(0, 0);
+    buildArch();
+    revealAll(document.getElementById("hero"));
+    Array.prototype.forEach.call(document.querySelectorAll("section:not(#hero), footer"), revealAll);
+    setTimeout(sweep, 400);
+    var poll = setInterval(function(){
+      sweep();
+      if(!watched.length) clearInterval(poll);
+    }, 400);
+    audio.volume = 0.55;
+    var pr = audio.play();
+    if(pr && pr.then){
+      pr.then(function(){ mBtn.classList.add("shown"); })
+        .catch(function(){
+          mBtn.classList.add("shown", "muted");
+          mBtn.setAttribute("aria-pressed", "false");
+        });
+    } else { mBtn.classList.add("shown"); }
+  });
+
+  mBtn.addEventListener("click", function(){
+    if(audio.paused){
+      audio.play();
+      mBtn.classList.remove("muted");
+      mBtn.setAttribute("aria-pressed", "true");
+    } else {
+      audio.pause();
+      mBtn.classList.add("muted");
+      mBtn.setAttribute("aria-pressed", "false");
+    }
+  });
+
+  /* ---- surat ---- */
+  var lb = document.getElementById("lightbox");
+  document.getElementById("photoBtn").addEventListener("click", function(){ lb.classList.add("on"); });
+  document.getElementById("lbClose").addEventListener("click", function(){ lb.classList.remove("on"); });
+  lb.addEventListener("click", function(e){ if(e.target === lb) lb.classList.remove("on"); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") lb.classList.remove("on"); });
+
+  /* ---- ulashish yordamchilari ---- */
+  function copy(text){
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(res, rej){
+      try{
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.cssText = "position:fixed;top:-1000px;opacity:0";
+        document.body.appendChild(ta);
+        ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if(ok){ res(); } else { rej(); }
+      }catch(e){ rej(); }
+    });
+  }
+  function say(el, msg, ok){
+    el.textContent = msg;
+    el.className = ok ? "note ok" : "note";
+  }
+  function wireShare(box, tg, wa, cp, text, note){
+    box.hidden = false;
+    tg.href = "https://t.me/share/url?url=" + encodeURIComponent(location.href) +
+              "&text=" + encodeURIComponent(text);
+    wa.href = "https://wa.me/?text=" + encodeURIComponent(text);
+    cp.onclick = function(){
+      copy(text).then(function(){ say(note, "Nusxalandi. Endi to'y egalariga yuboring.", true); })
+                .catch(function(){ say(note, "Nusxalab bo'lmadi " + DASH + " matnni qo'lda yuboring.", false); });
+    };
+  }
+
+  /* ---- manzil ---- */
+  document.getElementById("addrCopy").addEventListener("click", function(){
+    var n = document.getElementById("addrNote");
+    copy(VENUE).then(function(){ say(n, "Manzil nusxalandi.", true); })
+               .catch(function(){ say(n, VENUE, false); });
+  });
+
+  /* ---- taklifnomani do'stlarga ulashish ---- */
+  (function(){
+    var text = "Sizni Jamshid Jo'raev va Sodiqova Navolaning to'y marosimiga taklif qilamiz! " +
+               "07.09.2026, 17:00 " + DASH + " " + VENUE;
+    document.getElementById("pageTg").href =
+      "https://t.me/share/url?url=" + encodeURIComponent(location.href) + "&text=" + encodeURIComponent(text);
+    document.getElementById("pageWa").href =
+      "https://wa.me/?text=" + encodeURIComponent(text + "\n" + location.href);
+    var pc = document.getElementById("pageCopy");
+    pc.addEventListener("click", function(){
+      copy(location.href).then(function(){
+        pc.textContent = "Nusxalandi";
+        setTimeout(function(){ pc.textContent = "Havolani nusxalash"; }, 2500);
+      });
+    });
+  })();
+
+  /* ---- ishtirokni tasdiqlash ---- */
+  var rsvpForm = document.getElementById("rsvpForm");
+  var rsvpNote = document.getElementById("rsvpNote");
+
+  function rsvpText(ism, javob, soni){
+    return "To'y taklifnomasi " + DASH + " javob\n" +
+           "Mehmon: " + ism + "\n" +
+           "Javob: " + javob + "\n" +
+           "Mehmonlar soni: " + soni + "\n" +
+           "07.09.2026, 17:00 " + DASH + " " + VENUE;
+  }
+
+  rsvpForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ism = rsvpForm.ism.value.trim();
+    if(!ism) return;
+    var javob = rsvpForm.javob.value, soni = rsvpForm.soni.value;
+    store("jn_rsvp", JSON.stringify({ism: ism, javob: javob, soni: soni}));
+    wireShare(document.getElementById("rsvpShare"),
+              document.getElementById("rsvpTg"),
+              document.getElementById("rsvpWa"),
+              document.getElementById("rsvpCopy"),
+              rsvpText(ism, javob, soni), rsvpNote);
+    say(rsvpNote, "Javobingiz tayyor. Quyidagi tugmalardan biri orqali to'y egalariga yuboring.", true);
+  });
+
+  (function(){
+    var saved = store("jn_rsvp");
+    if(!saved) return;
+    try{
+      var r = JSON.parse(saved);
+      rsvpForm.ism.value = r.ism;
+      rsvpForm.javob.value = r.javob;
+      rsvpForm.soni.value = r.soni;
+      say(rsvpNote, "Siz avval javob bergansiz: " + r.javob + " (" + r.soni + " kishi). O'zgartirib, qayta yuborishingiz mumkin.", true);
+    }catch(e){}
+  })();
+
+  /* ---- tilaklar ---- */
+  var wishForm = document.getElementById("wishForm");
+  var wishNote = document.getElementById("wishNote");
+  var wishList = document.getElementById("wishList");
+
+  function addWish(ism, matn, when){
+    var card = document.createElement("div");
+    card.className = "wish mine";
+    var top = document.createElement("div"); top.className = "top";
+    var from = document.createElement("span"); from.className = "from"; from.textContent = ism;
+    var w = document.createElement("span"); w.className = "when"; w.textContent = when;
+    top.appendChild(from); top.appendChild(w);
+    var msg = document.createElement("p"); msg.className = "msg"; msg.textContent = matn;
+    card.appendChild(top); card.appendChild(msg);
+    wishList.insertBefore(card, wishList.firstChild);
+  }
+
+  wishForm.addEventListener("submit", function(e){
+    e.preventDefault();
+    var ism = wishForm.ism.value.trim(), matn = wishForm.matn.value.trim();
+    if(!ism || !matn) return;
+    var d = new Date();
+    var when = pad(d.getDate()) + "." + pad(d.getMonth() + 1) + "." + d.getFullYear() +
+               ", " + pad(d.getHours()) + ":" + pad(d.getMinutes());
+    addWish(ism, matn, when);
+    store("jn_wish", JSON.stringify({ism: ism, matn: matn, when: when}));
+    wishForm.reset();
+    wireShare(document.getElementById("wishShare"),
+              document.getElementById("wishTg"),
+              document.getElementById("wishWa"),
+              document.getElementById("wishCopy"),
+              "Tilak " + DASH + " " + ism + ":\n" + matn, wishNote);
+    say(wishNote, "Rahmat! Tilagingiz ro'yxatga qo'shildi. Uni to'y egalariga yuborsangiz, albatta o'qishadi.", true);
+  });
+
+  (function(){
+    var saved = store("jn_wish");
+    if(!saved) return;
+    try{
+      var w = JSON.parse(saved);
+      addWish(w.ism, w.matn, w.when);
+    }catch(e){}
+  })();
+})();
+</script>
